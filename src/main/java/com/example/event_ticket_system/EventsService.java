@@ -93,7 +93,7 @@ private void applyUpdates(@NonNull Events event, @NonNull EventsDTO dto){
     }
 //refactor
 
-    @Cacheable(value="events" , key="{#filter}")
+    @Cacheable(value="events" ,     key = "#filter.category + ':' + #filter.location")
     public List<Events> filterEventsBy(@NotNull EventsFilterDTO filter) {
 
         Specification<Events> spec = (root, query, cb) -> cb.conjunction();
@@ -121,17 +121,17 @@ public Specification<Events> byName(String eventName){
 
     private Specification<Events> byLocation(String location) {
         return location == null ? (root, query, cb) -> cb.conjunction() : (root, query, cb) ->
-                cb.greaterThanOrEqualTo(root.get("eventDate"), location);
+                cb.greaterThanOrEqualTo(root.get("location"), location);
     }
 
     private Specification<Events> fromDate(LocalDate start) {
         return start == null ? (root, query, cb) -> cb.conjunction() : (root, query, cb) ->
-                cb.greaterThanOrEqualTo(root.get("location"), start);
+                cb.greaterThanOrEqualTo(root.get("eventDate"), start);
     }
 
     private Specification<Events> toDate(LocalDate end) {
         return end == null ? (root, query, cb) -> cb.conjunction() : (root, query, cb) ->
-                cb.lessThanOrEqualTo(root.get("location"), end);
+                cb.lessThanOrEqualTo(root.get("eventDate"), end);
     }
 
     private Specification<Events> fromPrice(Double priceFrom) {

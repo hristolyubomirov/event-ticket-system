@@ -11,7 +11,7 @@ import java.time.LocalTime;
 import java.util.Date;
 
 @Entity
-@Table(name="event_table", schema = "events_schema")
+@Table(name="event_table", schema = "event_schema")
 @Data
 public class Events implements Serializable {
     @Serial
