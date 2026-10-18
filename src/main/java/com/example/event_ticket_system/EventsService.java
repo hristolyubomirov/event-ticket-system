@@ -121,7 +121,8 @@ public Specification<Events> byName(String eventName){
 
     private Specification<Events> byLocation(String location) {
         return location == null ? (root, query, cb) -> cb.conjunction() : (root, query, cb) ->
-                cb.greaterThanOrEqualTo(root.get("location"), location);
+                cb.like(
+                        cb.lower(root.get("location")),"%" + location.toLowerCase() + "%");
     }
 
     private Specification<Events> fromDate(LocalDate start) {
