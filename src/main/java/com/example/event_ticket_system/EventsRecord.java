@@ -1,5 +1,7 @@
 package com.example.event_ticket_system;
 
-public record EventsRecord(String eventCategory, String eventName, Long eventId, Double price,String location) {
+import java.math.BigDecimal;
+
+public record EventsRecord(String eventCategory, String eventName, Long eventId, BigDecimal price, String location) {
 
 }

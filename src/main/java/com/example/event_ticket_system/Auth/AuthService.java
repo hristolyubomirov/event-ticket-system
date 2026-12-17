@@ -24,12 +24,10 @@ public class AuthService {
 
     public Optional<String> authenticate(LoginRequestDTO loginRequestDTO){
 
-        Optional<String> token = Optional.ofNullable(usersService.getUser(loginRequestDTO.getEmail()))
+        return Optional.ofNullable(usersService.getUser(loginRequestDTO.getEmail()))
         .filter(usr -> passwordEncoder.matches(loginRequestDTO.getPassword(), usr.getPassword()))
                 .map(usr -> jwtUtil.generateToken(usr.getEmail(),usr.getRole().toString()));
-        System.out.println("LOGIN REQUEST DTO: " + loginRequestDTO.getPassword());
-        System.out.println("USER PASS: " + usersService.getUser(loginRequestDTO.getEmail()).getPassword());
-        return token;
+
         }
 
 

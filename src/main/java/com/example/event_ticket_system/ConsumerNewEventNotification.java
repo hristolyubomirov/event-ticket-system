@@ -8,6 +8,7 @@ import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
 
 import javax.management.Notification;
+import java.math.BigDecimal;
 import java.util.List;
 @Service
 public class ConsumerNewEventNotification {
@@ -32,7 +33,7 @@ public class ConsumerNewEventNotification {
             Long eventId_kafka = eventsRecord.eventId();
             System.out.println(category_kafka + name_kafka + eventId_kafka);
             logger.info(category_kafka + name_kafka + eventId_kafka);
-            Double price_kafka = eventsRecord.price();
+            BigDecimal price_kafka = eventsRecord.price();
             String location_kafka = eventsRecord.eventCategory();
             System.out.println(category_kafka + name_kafka + " NOW IS DONE");
 

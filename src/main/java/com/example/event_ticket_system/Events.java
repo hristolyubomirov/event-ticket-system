@@ -5,6 +5,7 @@ import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -29,7 +30,7 @@ public class Events implements Serializable {
     @Column(nullable = false)
     private LocalDate eventDate;
     @Column(nullable = false)
-    public Double price;
+    public BigDecimal price;
     @Column(nullable = false)
     public Long ticketsCount;
 

@@ -2,6 +2,7 @@ package com.example.event_ticket_system;
 
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Getter
@@ -15,8 +16,8 @@ public class EventsFilterDTO {
     private String location;
     private LocalDate start;
     private LocalDate end;
-    private Double priceFrom;
-    private Double priceTo;
+    private BigDecimal priceFrom;
+    private BigDecimal priceTo;
 
 
 

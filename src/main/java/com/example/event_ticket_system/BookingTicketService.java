@@ -45,10 +45,8 @@ public class BookingTicketService {
 
     @Transactional
     public ResponseEntity<String> bookTicket(Long eventId, Long userId) {
-        // Semaphore semaphore = eventSemaphoresLocks.computeIfAbsent(eventId,k -> new Semaphore(1));
 
 
-            // semaphore.acquire();
 
             Events event = eventsRepo.findByIdWithLock(eventId).orElseThrow(() -> new ResourceNotFoundException("ID not found."));
             Users user = userRepository.findById(userId).orElseThrow(() -> new ResourceNotFoundException("User not found"));
@@ -91,13 +89,7 @@ try {
             return ResponseEntity.status(HttpStatus.CREATED).body("Booking is successful!\n Booking ID: " + bookingTicket.getBookingId());
         }
 
-        /*catch (InterruptedException e){
-            Thread.currentThread().interrupt();
-            throw new RuntimeException("Try again later.");
-        }finally {
-            //semaphore.release();
 
-        */
 
 
 
