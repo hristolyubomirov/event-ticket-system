@@ -17,7 +17,7 @@ CREATE TABLE event_schema.event_table (
                              category VARCHAR(255) NOT NULL,
                              location VARCHAR(255) NOT NULL,
                              event_date DATE NOT NULL,
-                             price DOUBLE PRECISION NOT NULL,
+                             price NUMERIC(38,2) NOT NULL,
                              tickets_count BIGINT NOT NULL
 );
 CREATE SCHEMA IF NOT EXISTS booking_schema;
@@ -27,6 +27,8 @@ CREATE TABLE booking_schema.booking_table (
                                user_id BIGINT NOT NULL,
                                event_id BIGINT NOT NULL,
                                booking_date DATE NOT NULL,
+                               seat_number BIGINT,
+                               tickets_type VARCHAR(50) NOT NULL,
                                CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users_schema.users_table(user_id),
                                CONSTRAINT fk_event FOREIGN KEY (event_id) REFERENCES event_schema.event_table(event_id)
 );

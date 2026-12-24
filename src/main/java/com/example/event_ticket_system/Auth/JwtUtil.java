@@ -1,14 +1,12 @@
 package com.example.event_ticket_system.Auth;
 
-import com.example.event_ticket_system.Role;
+import com.example.event_ticket_system.Users.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.nio.charset.StandardCharsets;
-import java.security.Key;
-import java.util.Base64;
 import java.util.Date;
 
 import io.jsonwebtoken.security.Keys;
@@ -22,7 +20,7 @@ public class JwtUtil {
 
 
     public JwtUtil(@Value("${jwt.secret}") String secret) {
-        //byte[] keyBytes = Base64.getDecoder().decode(secret.getBytes(StandardCharsets.UTF_8));
+
         this.secretKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
     public String generateToken(String email, String role){

@@ -1,6 +1,6 @@
 package com.example.event_ticket_system.Auth;
 
-import com.example.event_ticket_system.UsersService;
+import com.example.event_ticket_system.Users.UsersService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

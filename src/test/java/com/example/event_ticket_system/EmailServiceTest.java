@@ -1,5 +1,7 @@
 package com.example.event_ticket_system;
 
+import com.example.event_ticket_system.Email.EmailService;
+import com.example.event_ticket_system.ExceptionHandler.ServiceException;
 import jakarta.mail.internet.MimeMessage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

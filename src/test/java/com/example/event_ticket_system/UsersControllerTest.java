@@ -1,6 +1,8 @@
 package com.example.event_ticket_system;
 
 import com.example.event_ticket_system.Auth.AuthController;
+import com.example.event_ticket_system.Users.UsersController;
+import com.example.event_ticket_system.Users.UsersService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
