@@ -46,7 +46,7 @@ public class JwtRequestFilter extends OncePerRequestFilter {
         }
 
         if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            if (jwtUtil.isTokenValid(jwt)) {
+            if (jwtUtil.isTokenValid(jwt) && !jwtUtil.isTokenExpired(jwt)) {
                 String role = jwtUtil.extractRole(jwt).toString();
                 if (role != null) {
                     if (!role.startsWith("ROLE_")) {
